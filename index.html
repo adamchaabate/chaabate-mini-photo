@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#8B4A2B">
+    <title>Mini Photo — Impression de mini photos à 2 DH | Nabil Chaabate</title>
+    <meta name="description" content="Mini Photo : imprimez vos souvenirs en petit format. 2 DH la photo, minimum 5 photos, paiement à la livraison. Envoyez vos photos depuis votre téléphone.">
+    <meta property="og:title" content="Mini Photo — Vos souvenirs en petit format">
+    <meta property="og:description" content="2 DH la photo • Minimum 5 photos • Paiement à la livraison">
+    <meta property="og:image" content="logo.png">
+    <link rel="icon" href="logo.png" type="image/png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=DM+Serif+Display&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="has-contact-bar">
+
+<!-- Décorations d'ambiance (Inspirées de l'atelier photo & bougie) -->
+<div class="bg-ambiance" aria-hidden="true">
+    <div class="polaroid-decor polaroid-decor--1">
+        <div class="polaroid-pic">
+            <img src="assets/polaroid-1.png" alt="" loading="lazy">
+        </div>
+        <span class="polaroid-label">Street Vibes</span>
+    </div>
+    <div class="polaroid-decor polaroid-decor--2">
+        <div class="polaroid-pic">
+            <img src="assets/polaroid-2.png" alt="" loading="lazy">
+        </div>
+        <span class="polaroid-label">Desert Mood</span>
+    </div>
+    <div class="polaroid-decor polaroid-decor--3">
+        <div class="polaroid-pic">
+            <img src="assets/polaroid-3.png" alt="" loading="lazy">
+        </div>
+        <span class="polaroid-label">Vintage Style</span>
+    </div>
+    <div class="polaroid-decor polaroid-decor--4">
+        <div class="polaroid-pic">
+            <img src="assets/polaroid-4.png" alt="" loading="lazy">
+        </div>
+        <span class="polaroid-label">Golden Hour</span>
+    </div>
+</div>
+
+<header class="site-header">
+    <img src="logo.png" alt="Logo Mini Photo — Nabil Chaabate" class="brand-logo" width="112" height="112">
+    <h1 class="brand-name">Mini Photo</h1>
+    <p class="tagline">Vos souvenirs en petit format</p>
+</header>
+
+<main class="page">
+
+    <!-- Offre : carte façon photo instantanée -->
+    <section class="polaroid offer" aria-labelledby="offer-title">
+        <h2 id="offer-title" class="offer-title">Mini photos imprimées</h2>
+        <ul class="offer-list">
+            <li><strong>2 DH</strong><span>par photo</span></li>
+            <li><strong>5</strong><span>photos minimum</span></li>
+            <li><strong>COD</strong><span>paiement à la livraison</span></li>
+        </ul>
+        <p class="offer-caption">Mini photos • 2 DH l&apos;unité • Minimum 5 photos • Paiement à la livraison</p>
+    </section>
+
+    <!-- Formulaire de commande -->
+    <section class="card" aria-labelledby="form-title">
+        <h2 id="form-title" class="section-title">Passer une commande</h2>
+
+        <noscript>
+            <p class="alert alert--error">JavaScript est nécessaire pour compresser et envoyer vos photos. Activez-le ou contactez-nous sur WhatsApp.</p>
+        </noscript>
+
+        <form id="order-form" class="stack" action="upload.php" method="post" enctype="multipart/form-data" novalidate>
+            <div class="field">
+                <label for="name">Nom complet</label>
+                <input class="input" type="text" id="name" name="name" required minlength="2" maxlength="60" autocomplete="name" placeholder="Ex : Salma Benali" aria-describedby="name-error">
+                <p class="field-error" id="name-error" aria-live="polite"></p>
+            </div>
+
+            <div class="field">
+                <label for="phone">Numéro de téléphone (WhatsApp)</label>
+                <input class="input" type="tel" id="phone" name="phone" required inputmode="tel" autocomplete="tel" placeholder="06 12 34 56 78" aria-describedby="phone-help phone-error">
+                <p class="field-help" id="phone-help">Formats acceptés : 06…, 07…, +212…, 00212…</p>
+                <p class="field-error" id="phone-error" aria-live="polite"></p>
+            </div>
+
+            <div class="field">
+                <span class="label" id="photos-label">Vos photos</span>
+                <label for="photos" class="picker">
+                    <svg class="picker-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/></svg>
+                    <span class="picker-title">Choisir des photos</span>
+                    <span class="picker-sub">5 à 40 photos • 10 Mo max par photo</span>
+                </label>
+                <input class="sr-only" type="file" id="photos" name="photos[]" accept="image/*" multiple aria-labelledby="photos-label">
+                <p class="field-error" id="photos-error" role="alert" aria-live="assertive"></p>
+            </div>
+
+            <!-- Liste des photos sélectionnées (sans aperçu) -->
+            <div id="selection" class="selection" hidden>
+                <div class="selection-head">
+                    <p class="selection-note">Vérifiez votre liste avant d&apos;envoyer</p>
+                    <button type="button" class="btn btn--ghost btn--sm" id="clear-all">Tout retirer</button>
+                </div>
+                <ul id="file-list" class="file-list" aria-label="Photos sélectionnées"></ul>
+            </div>
+
+            <!-- Panier en direct -->
+            <div class="cart" aria-live="polite">
+                <p class="cart-line"><span id="cart-count">0</span> photos × 2 DH = <strong><span id="cart-total">0</span> DH</strong></p>
+                <p class="cart-hint" id="cart-hint">Ajoutez au moins 5 photos.</p>
+            </div>
+
+            <!-- Progression -->
+            <div id="progress" class="progress" hidden>
+                <p class="progress-label" id="progress-label" aria-live="polite">Préparation…</p>
+                <div class="progress-track" role="progressbar" aria-labelledby="progress-label" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progress-track">
+                    <div class="progress-bar" id="progress-bar"></div>
+                </div>
+            </div>
+
+            <p id="form-error" class="alert alert--error" role="alert" hidden></p>
+
+            <button type="submit" class="btn btn--primary btn--block btn--lg" id="submit-btn" disabled aria-describedby="cart-hint">
+                Envoyer la commande
+            </button>
+        </form>
+    </section>
+
+    <p class="footnote">Après réception, nous vous contactons sur WhatsApp pour choisir le thème de vos photos.</p>
+</main>
+
+<!-- Barre de contact fixe -->
+<nav class="contact-bar" aria-label="Nous contacter">
+    <a class="btn btn--whatsapp" href="https://wa.me/212714534266?text=Salam%20Mini%20Photo%2C%20bghit%20n3ref%20ktar%203la%20les%20mini%20photos." target="_blank" rel="noopener">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/><path d="M9.5 9.5c.5 2 2 3.5 4 4l1.2-1.2 2 1-.5 1.7c-3.5.3-7.4-3.6-7.2-7.2l1.7-.5 1 2Z"/></svg>
+        WhatsApp
+    </a>
+    <a class="btn btn--instagram" href="https://www.instagram.com/nabilos_2000/" target="_blank" rel="noopener">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><path d="M17.5 6.5h.01"/></svg>
+        Instagram
+    </a>
+</nav>
+
+<script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,41 @@
+# ------------------------------------------------------------
+# .htaccess — Règles de sécurité (racine du site)
+# ------------------------------------------------------------
+
+# Pas de listing des dossiers
+Options -Indexes
+
+# Page d'accueil
+DirectoryIndex index.html index.php
+
+# Bloque l'accès direct à config.php, .htaccess et aux fichiers sensibles
+<FilesMatch "^(config\.php|\.htaccess|\.htpasswd|database\.sql|SETUP\.md)$">
+    <IfModule mod_authz_core.c>
+        Require all denied
+    </IfModule>
+    <IfModule !mod_authz_core.c>
+        Order allow,deny
+        Deny from all
+    </IfModule>
+</FilesMatch>
+
+# Bloque tout accès direct au dossier uploads/ (les photos passent par admin/photo.php)
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteRule ^uploads(/|$) - [F,L,NC]
+</IfModule>
+
+# En-têtes de sécurité
+<IfModule mod_headers.c>
+    Header always set X-Content-Type-Options "nosniff"
+    Header always set Referrer-Policy "strict-origin-when-cross-origin"
+    Header always set X-Frame-Options "SAMEORIGIN"
+    Header always set Permissions-Policy "camera=(), microphone=(), geolocation=()"
+</IfModule>
+
+# Limites d'upload (ignorées si l'hébergeur ne les autorise pas)
+<IfModule mod_php.c>
+    php_value upload_max_filesize 10M
+    php_value post_max_size 12M
+    php_value max_file_uploads 50
+</IfModule>
